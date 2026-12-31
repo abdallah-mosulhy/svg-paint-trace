@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVG Paint Trace · A duplicate gradient</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;margin:auto;max-width:900px;background:#f4f5fa;color:#211e3b;padding:36px 24px}
+h1,p,h2{margin:0}
+h1{font-size:clamp(27px,4.6vw,44px);letter-spacing:-1.6px;line-height:1.16;margin:8px 0 12px}
+p{color:#535474;max-width:700px}
+h2{font-size:19px}
+small{font:700 13px/1.5 Consolas,monospace;letter-spacing:1px;color:#5645ab;text-transform:uppercase}
+main{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 20px}
+article{background:white;padding:20px;border-radius:14px;border:1px solid #d8d8e7}
+svg{display:block;margin:16px 0;width:100%;background:#f6f6fc;border-radius:10px}
+code{font:15px Consolas,monospace;color:#57449c}
+button{border:1px solid #5343ba;border-radius:8px;background:#5343ba;color:white;font:600 15px system-ui;padding:11px 16px;cursor:pointer}
+button[aria-pressed=true]{background:white;color:#5241ab}
+footer{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+#info{font-weight:600;color:#873d1c}
+@media(max-width:590px){main{grid-template-columns:1fr}body{padding:20px 16px}}
+</style></head>
+<body>
+<small>SVG Paint Trace · Test fixture</small>
+<h1>Which gradient paints the second icon?</h1>
+<p>Both icons define a gradient named <code>sky</code>. The first runs from indigo to aqua. The second should run from orange to pink.</p>
+<main>
+<article><h2>First icon</h2>
+<svg viewBox="0 0 320 176" aria-label="An indigo and aqua landscape" role="img"><defs><linearGradient id="sky"><stop stop-color="#553cc5"/><stop offset="1" stop-color="#00b7b5"/></linearGradient></defs>
+<rect x="28" y="18" width="264" height="140" rx="20" fill="url(#sky)"/>
+<g fill="#fff"><circle cx="220" cy="62" r="19"/><path opacity=".43" d="M50 133 111 66 146 100 183 74 269 133Z"/><path opacity=".75" d="M65 133 125 99 154 115 189 85 252 133Z"/></g>
+</svg><code>id="sky"</code></article>
+<article><h2>Second icon</h2>
+<svg id="second" viewBox="0 0 320 176" aria-label="Landscape with the second gradient" role="img"><defs><linearGradient id="sky"><stop stop-color="#ff902f"/><stop offset="1" stop-color="#e82e79"/></linearGradient></defs>
+<rect id="paint" x="28" y="18" width="264" height="140" rx="20" fill="url(#sky)"/>
+<g fill="#fff"><circle cx="220" cy="62" r="19"/><path opacity=".43" d="M50 133 111 66 146 100 183 74 269 133Z"/><path opacity=".75" d="M65 133 125 99 154 115 189 85 252 133Z"/></g>
+</svg><code id="binding">id="sky"</code></article>
+</main>
+<footer><button id="toggle" aria-pressed="false">Give the second gradient a unique ID</button><span id="info">Duplicate IDs</span></footer>
+<script>
+const toggle=document.querySelector('#toggle');
+toggle.onclick=()=>{
+ const fix=toggle.getAttribute('aria-pressed')!=='true';
+ const id=fix?'sky-secondary':'sky';
+ document.querySelector('#second linearGradient').id=id;
+ document.querySelector('#paint').setAttribute('fill','url(#'+id+')');
+ document.querySelector('#binding').textContent='id="'+id+'"';
+ toggle.setAttribute('aria-pressed',String(fix));
+ toggle.textContent=fix?'Restore the duplicate ID':'Give the second gradient a unique ID';
+ document.querySelector('#info').textContent=fix?'Unique IDs':'Duplicate IDs';
+};
+</script></body></html>

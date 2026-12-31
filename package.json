@@ -1,0 +1,22 @@
+{
+  "name": "svg-paint-trace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./paint-trace.mjs",
+  "license": "MIT",
+  "description": "Use Playwright screenshots to trace visible SVG gradient dependencies on a test page",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test paint.test.cjs",
+    "demo": "node demo.cjs"
+  },
+  "dependencies": {
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.0"
+  }
+}

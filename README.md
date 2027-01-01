@@ -1,10 +1,19 @@
-# SVG Paint Trace
+# SVG Paint Trace · Playwright SVG gradient diagnostics
 
 **Which gradient actually paints this icon?** A Playwright assertion for duplicate IDs in inline SVG. Change each candidate temporarily, measure which one affects the target’s rendered pixels and check that the original appearance returns.
 
+[**Try the browser example ↗**](https://abdallah-mosulhy.github.io/kitfold-html/examples.html#svg-paint-trace) · [Downloads](https://github.com/abdallah-mosulhy/svg-paint-trace/releases/latest) · No sign-in
+
 [Open the offline example](https://github.com/abdallah-mosulhy/svg-paint-trace/releases/latest/download/demo.html) · [Get the test helper](https://github.com/abdallah-mosulhy/svg-paint-trace/releases/latest/download/paint-trace.mjs) · [العربية](README_AR.md)
 
+[![Duplicate paint IDs → Follow gradient link → Wrong SVG source](walkthrough.gif)](https://abdallah-mosulhy.github.io/kitfold-html/examples.html#svg-paint-trace)
+
+<details>
+<summary>View the original still image</summary>
+
 ![Two inline landscape icons rendered with identical colors. The second defines an orange gradient but the page uses the first icon's indigo gradient instead.](preview.png)
+
+</details>
 
 In this fixture both icons declare `id="sky"`. Both rectangles have the expected `fill="url(#sky)"`. In Chrome the second rectangle responds to the **first icon’s gradient**. A normal screenshot could miss the dependency if both palettes happened to look identical.
 
@@ -72,3 +81,8 @@ Pass `maximum` to adjust the default limit of 8 candidate gradients (maximum 32)
 For prevention, see [SVGO prefixIds](https://svgo.dev/docs/plugins/prefixIds/). Repeated instances of the same component may need per-instance IDs as well. The [Playwright screenshot documentation](https://playwright.dev/docs/api/class-locator#locator-screenshot) explains bounding-box capture behavior.
 
 [MIT license](LICENSE)
+
+## Related tools
+
+- [One Ink](https://github.com/abdallah-mosulhy/one-ink) — Find one text color that works on every background in a palette.
+- [Impeccable Wireframes](https://github.com/abdallah-mosulhy/impeccable-wireframes) — Review contrast, label sizes and alignment in SVG wireframes.
